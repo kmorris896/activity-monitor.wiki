@@ -48,6 +48,8 @@ What channel in the server will be used to announce user kicks.
 
 ### `watch` - array of strings
 
-Defined by running `config watchchannel` in the channel that you would like the bot to log user activity or by adding the channel name as an argument.
+Defined by running `config watchchannel`
 
-Channels can be removed by running `config unwatchchannel` either in the channel that it's enabled or by adding the channel name as an argument.
+What channel in the server you would like the bot to log user activity.
+
+Channels can be removed by running `config unwatchchannel`.
