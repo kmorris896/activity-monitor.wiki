@@ -45,3 +45,7 @@ The message that will be sent in a DM when they are kicked.
 Defined by running `config kickannouncementchannel`
 
 What channel in the server will be used to announce user kicks.
+
+### `watch` - array of strings
+
+Defined by running `config watchChannel` in the channel that you would like the bot to log user activity.
