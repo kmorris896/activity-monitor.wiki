@@ -46,7 +46,7 @@ Defined by running `config kickannouncementchannel`
 
 What channel in the server will be used to announce user kicks.
 
-### `watch` - array of strings
+### `watchChannel` - array of strings
 
 Defined by running `config watchchannel`
 
