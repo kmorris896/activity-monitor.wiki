@@ -9,7 +9,7 @@ The schema for the Activity Monitor sqlite Database is maintained in `lib/activi
 |memberId|String|The snowflake ID of the user who joined serverId|
 |joinDateTime|Integer|The unixtime of when the user joined.|
 
-# chatTable - Tracks chat activity
+# `chatTable` - Tracks chat activity
 |Table Column|Type|Description|
 |------------|----|-----------|
 |chatTableId|Integer **Primary Key**|Primary key for the table|
