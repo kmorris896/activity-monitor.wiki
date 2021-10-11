@@ -62,8 +62,67 @@ Please note: this configuration object is currently under active development and
 
 Enables the Chat Activity discriminator.  (I might move `watchChannel` to this object since it's related)
 
-#### `activeQuery` - Object
-TODO
+#### `activeQuery` - object
+#### `inactiveQuery` - object
+
+Both objects have the same structure.  The difference is that `activeQuery` is used to determine whether someone is active while `inactiveQuery` is used to determine whether someone is inactive.
+
+##### `columns` - array of strings
+
+Column definitions that will be part of the `SELECT` statement of the `chatTable` table.  Any valid SQL expression is permitted here, including (but not limited to) `COUNT`, `SUM`, etc.  It is *HIGHLY RECOMMENDED* if not required to assign aliases to these aggregate columns since they can be used in the `attributes` object.
+
+If you are going to use an aggregate, your entire statement must be aggregates as there is no `GROUP BY` clause.
+
+Examples:
+```
+[
+  "COUNT(messageId) AS MESSAGES",
+  "AVG(messageWordCount) AS AVG_WORDS"
+]
+```
+
+Be advised that while special characters are escaped, absolutely no validation is done prior to sending these values to the database.  Naming incorrect values will result in a failure in the script.
+
+You may see all of the columns available in the [SQL Schema](https://github.com/kmorris896/activity-monitor/wiki/activity-monitor.db-sqlite-Database-Schema).
+
+##### `where` - array of strings
+
+The SQL query will automatically include `serverId` and `memberId` in the query so it is not required to include them here.  If you want to further filter your query results, you can include a line for each `WHERE` clause that will be `join`ed with ` AND `.  You can provide more complex statements in the where clause if needed but like the columns selection, no validation is done prior to adding to the `SELECT` statement.
+
+Examples:
+```
+[
+  "DATETIME(messageDateTime/1000, 'unixepoch') >= DATE('now', '-30 minutes')",
+  "chatTableId <> 666",
+  "messageWordCount > 5"
+]
+```
+
+##### `attributes` - array of objects
+
+This is where output of the database is evaluated.  All of the results from the database are evaluated against the attributes defined below.  The bot follows an `ALL PASS` model.
+
+If you define an attribute, all keys are required.
+
+Key Name|Type|Description
+-|-|-
+`column`|string|Column name defined in the `columns` array.  Can be an alias or actual column name
+`operator`|string|evaluation operator.  One of `['==', '>', '<', '>=', '<=']`
+`value`|string|comparison value for the operator
+
+For example, using the `columns` declared, say we want to ensure that the user has had 50 messages with at least 10 words on average per message.
+
+```
+[{
+  "column": "MESSAGES",
+  "operator": ">=",
+  "value": "50"
+}, {
+  "column": "AVG_WORDS",
+  "operator": ">=",
+  "value": "10"
+}]
+```
 
 #### `roles` - object
 
