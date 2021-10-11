@@ -100,9 +100,9 @@ Examples:
 
 ##### `attributes` - array of objects
 
-This is where output of the database is evaluated.  All of the results from the database are evaluated against the attributes defined below.  The bot follows an `ALL PASS` model.
+This is where output of the database is evaluated.  All of the results from the database are evaluated against the attributes defined below.  Evaluation of attributes follows an `ALL PASS` model; in other words, all attributes must equal TRUE in order for the function to return that a user is active.  Full details on how this works will be provided in dedicated wiki page.
 
-If you define an attribute, all keys are required.
+If you define an attribute, all keys are required.  If the attributes array is not defined, users will always return as not active.
 
 Key Name|Type|Description
 -|-|-
@@ -123,6 +123,8 @@ For example, using the `columns` declared, say we want to ensure that the user h
   "value": "10"
 }]
 ```
+
+Attributes that are configured incorrectly or where the operator is not permitted are silently ignored.  If all attributes fail to parse accurately, the function will return `inactive`.
 
 #### `roles` - object
 
