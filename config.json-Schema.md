@@ -62,6 +62,9 @@ Please note: this configuration object is currently under active development and
 
 Enables the Chat Activity discriminator.  (I might move `watchChannel` to this object since it's related)
 
+#### `activeQuery` - Object
+TODO
+
 #### `roles` - object
 
 ##### `inactive` - string
