@@ -22,3 +22,4 @@ The schema for the Activity Monitor sqlite Database is maintained in `lib/activi
 |messageLink|String|The URL to the message|
 |messageWordCount|Integer|The number of words in the message|
 |userLastMessageDetla|Integer|The amount of time (in milliseconds) between the the user's last message and this message|
+|madeActive|Integer|(Added in 2.5.0) Boolean indicating whether the message made the user Active per the server's configuration|
